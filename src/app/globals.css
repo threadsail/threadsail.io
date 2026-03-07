@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+/* Dark variant: follow data-theme so the theme switch controls dark: utilities */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Light (default / system when no preference) */
+:root {
+  --background: #fafafa;
+  --foreground: #09090b;
+  --surface: #ffffff;
+  --surface-elevated: #f4f4f5;
+  --border: #e4e4e7;
+  --muted: #71717a;
+  --accent: #b91c1c;
+  --texture: rgba(0, 0, 0, 0.07);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --background: #09090b;
+    --foreground: #fafafa;
+    --surface: #18181b;
+    --surface-elevated: #27272a;
+    --border: #27272a;
+    --muted: #a1a1aa;
+    --accent: #dc2626;
+    --texture: rgba(255, 255, 255, 0.12);
+  }
+}
+
+/* Forced light */
+[data-theme="light"] {
+  --background: #fafafa;
+  --foreground: #09090b;
+  --surface: #ffffff;
+  --surface-elevated: #f4f4f5;
+  --border: #e4e4e7;
+  --muted: #71717a;
+  --accent: #b91c1c;
+  --texture: rgba(0, 0, 0, 0.07);
+}
+
+/* Forced dark */
+[data-theme="dark"] {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --surface: #18181b;
+  --surface-elevated: #27272a;
+  --border: #27272a;
+  --muted: #a1a1aa;
+  --accent: #dc2626;
+  --texture: rgba(255, 255, 255, 0.12);
+}
+
+body {
+  background-color: var(--background);
+  background-image: radial-gradient(
+      circle at 50% 50%,
+      var(--texture) 1.5px,
+      transparent 1.5px
+    );
+  background-size: 28px 28px;
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle grid for visual depth (corporate) */
+.hero-pattern {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-color: var(--surface);
+}
+
+.dots-pattern {
+  background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Header gradient: light grey in light mode, darker in dark mode */
+.site-header {
+  background: linear-gradient(to bottom, #e4e4e7 0%, #d4d4d8 45%, #f4f4f5 100%);
+}
+
+[data-theme="light"] .site-header {
+  background: linear-gradient(to bottom, #e4e4e7 0%, #d4d4d8 45%, #f4f4f5 100%);
+}
+
+[data-theme="dark"] .site-header {
+  background: linear-gradient(to bottom, var(--surface-elevated) 0%, var(--surface) 45%, var(--background) 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .site-header {
+    background: linear-gradient(to bottom, var(--surface-elevated) 0%, var(--surface) 45%, var(--background) 100%);
+  }
+}
