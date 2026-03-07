@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import NavigationDropdown from "@/components/NavigationDropdown";
 import JsonLd from "@/components/JsonLd";
+import PrefetchRoutes from "@/components/PrefetchRoutes";
 import {
   SITE_URL,
   SITE_NAME,
@@ -74,6 +75,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <JsonLd />
+        <PrefetchRoutes />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);})();`,

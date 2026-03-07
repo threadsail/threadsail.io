@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Home",
@@ -12,16 +13,26 @@ export const metadata: Metadata = {
   },
 };
 
+const HERO_IMAGE =
+  "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&q=80";
+const EFFICIENCY_IMAGE =
+  "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80";
+const SIMPLICITY_IMAGE =
+  "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80";
+
 export default function Home() {
   return (
     <article className="w-full">
-      {/* Horizontal picture block — under header, above main */}
+      {/* Horizontal picture block — under header, above main (priority for LCP) */}
       <section className="mb-8 w-full overflow-hidden rounded-xl border border-[var(--border)]">
         <div className="relative h-32 w-full sm:h-36">
-          <img
-            src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&q=80"
+          <Image
+            src={HERO_IMAGE}
             alt="Team collaboration and productivity"
-            className="h-full w-full object-cover object-center"
+            fill
+            sizes="(max-width: 1024px) 100vw, 1024px"
+            className="object-cover object-center"
+            priority
           />
         </div>
       </section>
@@ -49,22 +60,26 @@ export default function Home() {
             Automate repetitive work and cut down on context-switching. One platform, integrated workflows, and clear visibility so you spend less time managing tools and more time moving forward.
           </p>
         </div>
-        <div className="order-1 overflow-hidden rounded-xl border border-[var(--border)] md:order-2">
-          <img
-            src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80"
+        <div className="order-1 relative overflow-hidden rounded-xl border border-[var(--border)] md:order-2 aspect-[5/4] sm:aspect-[5/4]">
+          <Image
+            src={EFFICIENCY_IMAGE}
             alt="Dashboard and analytics for efficient workflows"
-            className="h-64 w-full object-cover object-center sm:h-80"
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover object-center"
           />
         </div>
       </section>
 
       {/* Simplicity — image + copy */}
       <section className="mb-20 grid gap-10 md:grid-cols-2 md:items-center md:gap-14">
-        <div className="overflow-hidden rounded-xl border border-[var(--border)]">
-          <img
-            src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80"
+        <div className="relative overflow-hidden rounded-xl border border-[var(--border)] aspect-[5/4] sm:aspect-[5/4]">
+          <Image
+            src={SIMPLICITY_IMAGE}
             alt="Simple, clear interface"
-            className="h-64 w-full object-cover object-center sm:h-80"
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover object-center"
           />
         </div>
         <div>

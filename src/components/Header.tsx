@@ -12,6 +12,8 @@ export default function Header() {
             <img
               src="/threadsail-logo.png"
               alt="Threadsail"
+              width={48}
+              height={48}
               className="h-12 w-12 object-contain"
             />
             <span className="text-2xl font-semibold tracking-tight text-[var(--foreground)]">
