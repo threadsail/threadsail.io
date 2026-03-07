@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { services } from "@/app/services";
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site";
 
 export async function generateStaticParams() {
   return services.map((s) => ({ slug: s.id }));
@@ -13,10 +14,27 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const service = services.find((s) => s.id === slug);
-  if (!service) return { title: "App | Threadsail" };
+  if (!service)
+    return { title: "App | Threadsail" };
+  const title = `${service.name} | Threadsail`;
+  const url = `${SITE_URL}/apps/${slug}`;
   return {
-    title: `${service.name} | Threadsail`,
+    title,
     description: service.description,
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description: service.description,
+      url,
+      type: "website",
+      images: [{ url: service.imageUrl, width: 1200, height: 630, alt: service.name }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: service.description,
+      images: [service.imageUrl],
+    },
   };
 }
 
@@ -52,7 +70,7 @@ export default async function AppDescriptionPage({
         <div className="relative h-64 w-full sm:h-80">
           <img
             src={service.imageUrl}
-            alt=""
+            alt={`${service.name} — overview`}
             className="h-full w-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[var(--background)]/40 via-transparent to-transparent" aria-hidden />
@@ -96,7 +114,7 @@ export default async function AppDescriptionPage({
               <div className="overflow-hidden rounded-xl border border-[var(--border)] shadow-md">
                 <img
                   src={section.imageUrl}
-                  alt=""
+                  alt={section.heading}
                   className="h-56 w-full object-cover object-center sm:h-64"
                 />
               </div>
@@ -131,7 +149,7 @@ export default async function AppDescriptionPage({
           <div className="relative h-72 w-full sm:h-80">
             <img
               src={service.imageUrl2}
-              alt=""
+              alt={`${service.name} — feature highlight`}
               className="h-full w-full object-cover object-center"
             />
           </div>
@@ -144,7 +162,7 @@ export default async function AppDescriptionPage({
           <div className="md:col-span-2 overflow-hidden rounded-xl border border-[var(--border)]">
             <img
               src={service.imageUrl3}
-              alt=""
+              alt={`${service.name} — scaling and plans`}
               className="h-48 w-full object-cover object-center sm:h-56"
             />
           </div>

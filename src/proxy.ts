@@ -1,8 +1,18 @@
-import { type NextRequest } from "next/server";
-import { updateSession } from "@/utils/supabase/middleware";
+import { NextResponse, type NextRequest } from "next/server";
+
+const WWW_HOST = "www.threadsail.io";
+const ROOT_HOST = "threadsail.io";
 
 export async function proxy(request: NextRequest) {
-  return await updateSession(request);
+  const host = request.headers.get("host") ?? "";
+  // Redirect threadsail.io → www.threadsail.io (same path + query)
+  if (host === ROOT_HOST) {
+    const url = request.nextUrl.clone();
+    url.host = WWW_HOST;
+    url.protocol = "https:";
+    return NextResponse.redirect(url, 301);
+  }
+  return NextResponse.next({ request });
 }
 
 export const config = {

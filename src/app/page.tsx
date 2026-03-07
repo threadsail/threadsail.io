@@ -1,3 +1,17 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Home",
+  description:
+    "Threadsail brings your tools and teams together. Efficiency and simplicity in one place—fewer tools, clearer workflows, less friction.",
+  openGraph: {
+    title: "Threadsail — Efficiency and simplicity, in one place",
+    description:
+      "We strip away complexity so your team can focus on what matters. Fewer tools, clearer workflows, less friction.",
+    type: "website",
+  },
+};
+
 export default function Home() {
   return (
     <article className="w-full">
@@ -6,7 +20,7 @@ export default function Home() {
         <div className="relative h-32 w-full sm:h-36">
           <img
             src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&q=80"
-            alt=""
+            alt="Team collaboration and productivity"
             className="h-full w-full object-cover object-center"
           />
         </div>
